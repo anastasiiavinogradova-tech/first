@@ -137,6 +137,42 @@
     .services-expansion.stage-4-exp { border-color: #1a5276; width: 72%; }
     .services-expansion.stage-5-exp { border-color: #0e4d64; width: 64%; }
 
+    .services-expansion.collapsed {
+      max-height: 0;
+      padding: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      border: none;
+    }
+
+    .services-expansion {
+      max-height: 500px;
+      opacity: 1;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease, margin 0.3s ease;
+    }
+
+    .funnel-stage {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .toggle-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      transition: transform 0.3s ease;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .toggle-icon.collapsed {
+      transform: translateY(-50%);
+    }
+
     .services-row {
       display: flex;
       flex-direction: row;
@@ -162,11 +198,135 @@
       box-shadow: 0 5px 18px rgba(26, 82, 118, 0.4);
     }
 
+    .service-block.highlight {
+      background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+      box-shadow: 0 3px 12px rgba(230, 126, 34, 0.3);
+    }
+
+    .service-block.highlight:hover {
+      box-shadow: 0 5px 18px rgba(230, 126, 34, 0.4);
+    }
+
     .services-note {
       color: #e67e22;
       font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
+    }
+
+    .stage-with-partners {
+      position: relative;
+    }
+
+    .partners-connector {
+      position: absolute;
+      left: calc(50% + 38%);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+    }
+
+    .arrow-main {
+      width: 25px;
+      height: 4px;
+      background: #1a3a5c;
+      border-radius: 2px 0 0 2px;
+      margin-right: -1px;
+    }
+
+    .vertical-connector {
+      width: 4px;
+      height: 120px;
+      background: linear-gradient(to bottom, #1a1a1a 0%, #1a1a1a 33.33%, #8e44ad 33.33%, #8e44ad 66.66%, #e91e8c 66.66%, #e91e8c 100%);
+      border-radius: 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .arrow-branches {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 120px;
+      margin-left: -1px;
+    }
+
+    .arrow-branch {
+      display: flex;
+      align-items: center;
+      height: 40px;
+    }
+
+    .branch-line {
+      width: 25px;
+      height: 4px;
+      position: relative;
+      border-radius: 0;
+    }
+
+    .branch-line::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+    }
+
+    .arrow-branch:first-child .branch-line {
+      background: #1a1a1a;
+    }
+    .arrow-branch:first-child .branch-line::after {
+      border-left: 12px solid #1a1a1a;
+    }
+
+    .arrow-branch:nth-child(2) .branch-line {
+      background: #8e44ad;
+    }
+    .arrow-branch:nth-child(2) .branch-line::after {
+      border-left: 12px solid #8e44ad;
+    }
+
+    .arrow-branch:last-child .branch-line {
+      background: #e91e8c;
+    }
+    .arrow-branch:last-child .branch-line::after {
+      border-left: 12px solid #e91e8c;
+    }
+
+    .partner-block {
+      color: white;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 18px;
+    }
+
+    .partner-block:hover {
+      transform: translateX(3px);
+    }
+
+    .partner-block.black {
+      background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .partner-block.violet {
+      background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+      box-shadow: 0 3px 12px rgba(142, 68, 173, 0.3);
+    }
+
+    .partner-block.pink {
+      background: linear-gradient(135deg, #e91e8c 0%, #ff6bb3 100%);
+      box-shadow: 0 3px 12px rgba(233, 30, 140, 0.3);
     }
 
     .arrow-container {
@@ -226,13 +386,14 @@
   
   <div class="funnel-container">
     <div class="stage-wrapper">
-      <div class="funnel-stage stage-1">
+      <div class="funnel-stage stage-1" onclick="toggleExpansion(1)">
         <span class="stage-number">1</span>
         Cross-platform analytics & posting
+        <span class="toggle-icon collapsed" id="toggle-1">▶</span>
       </div>
     </div>
     
-    <div class="services-expansion stage-1-exp">
+    <div class="services-expansion stage-1-exp collapsed">
       <div class="services-row">
         <div class="service-block">All platforms viewership data</div>
         <div class="service-block">All platforms revenue data</div>
@@ -241,29 +402,32 @@
     </div>
     
     <div class="stage-wrapper">
-      <div class="funnel-stage stage-2">
+      <div class="funnel-stage stage-2" onclick="toggleExpansion(2)">
         <span class="stage-number">2</span>
         Creators Modular Solutions
+        <span class="toggle-icon" id="toggle-2">▼</span>
       </div>
     </div>
     
     <div class="services-expansion stage-2-exp">
       <div class="services-row">
+        <div class="service-block highlight">Vertical Crop</div>
+        <div class="service-block highlight">Paywall Platform</div>
         <div class="service-block">11Labs</div>
         <div class="service-block">Sync.so</div>
-        <div class="service-block">Paywall Platform</div>
       </div>
       <div class="services-note">⭐ Special deals for our creators</div>
     </div>
     
     <div class="stage-wrapper">
-      <div class="funnel-stage stage-3">
+      <div class="funnel-stage stage-3" onclick="toggleExpansion(3)">
         <span class="stage-number">3</span>
         Brand deals & Affiliate
+        <span class="toggle-icon collapsed" id="toggle-3">▶</span>
       </div>
     </div>
     
-    <div class="services-expansion stage-3-exp">
+    <div class="services-expansion stage-3-exp collapsed">
       <div class="services-row">
         <div class="service-block">Influencer Marketing Offers</div>
         <div class="service-block">Affiliate Offers</div>
@@ -271,14 +435,33 @@
       </div>
     </div>
     
-    <div class="stage-wrapper">
-      <div class="funnel-stage stage-4">
+    <div class="stage-wrapper stage-with-partners">
+      <div class="funnel-stage stage-4" onclick="toggleExpansion(4)">
         <span class="stage-number">4</span>
         Fintech & MCN Services
+        <span class="toggle-icon collapsed" id="toggle-4">▶</span>
+      </div>
+      <div class="partners-connector">
+        <div class="arrow-main"></div>
+        <div class="vertical-connector"></div>
+        <div class="arrow-branches">
+          <div class="arrow-branch">
+            <div class="branch-line"></div>
+            <div class="partner-block black">ShortHand Pay</div>
+          </div>
+          <div class="arrow-branch">
+            <div class="branch-line"></div>
+            <div class="partner-block violet">TheSoul Creators</div>
+          </div>
+          <div class="arrow-branch">
+            <div class="branch-line"></div>
+            <div class="partner-block pink">MediaCube</div>
+          </div>
+        </div>
       </div>
     </div>
     
-    <div class="services-expansion stage-4-exp">
+    <div class="services-expansion stage-4-exp collapsed">
       <div class="services-row">
         <div class="service-block">Early Brand Deals Payouts</div>
         <div class="service-block">YT Income Management</div>
@@ -288,18 +471,21 @@
     </div>
     
     <div class="stage-wrapper">
-      <div class="funnel-stage stage-5">
+      <div class="funnel-stage stage-5" onclick="toggleExpansion(5)">
         <span class="stage-number">5</span>
         Other Services
+        <span class="toggle-icon collapsed" id="toggle-5">▶</span>
       </div>
     </div>
     
-    <div class="services-expansion stage-5-exp">
+    <div class="services-expansion stage-5-exp collapsed">
       <div class="services-row">
         <div class="service-block">Talent Management</div>
         <div class="service-block">Paywall & Affiliate Strategy</div>
         <div class="service-block">TikTok Shop Matchmaking</div>
         <div class="service-block">Music Distribution</div>
+        <div class="service-block">Distribution</div>
+        <div class="service-block">Licensing</div>
       </div>
     </div>
   </div>
@@ -311,5 +497,18 @@
   </div>
   
   <div class="value-label">Creator Value</div>
+
+  <script>
+    function toggleExpansion(stageNum) {
+      const expansion = document.querySelector('.stage-' + stageNum + '-exp');
+      const toggleIcon = document.getElementById('toggle-' + stageNum);
+      
+      if (expansion) {
+        expansion.classList.toggle('collapsed');
+        toggleIcon.classList.toggle('collapsed');
+        toggleIcon.textContent = expansion.classList.contains('collapsed') ? '▶' : '▼';
+      }
+    }
+  </script>
 </body>
 </html>
