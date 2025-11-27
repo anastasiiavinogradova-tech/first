@@ -1,0 +1,69 @@
+{
+  "header": "Creator's Dashboard Value Chain",
+  "type": "Value Chain Funnel",
+  "stages": [
+    {
+      "order": 1,
+      "name": "Cross-platform analytics & posting",
+      "description": "Unified analytics and content scheduling across multiple platforms",
+      "services": [
+        { "name": "All platforms viewership data" },
+        { "name": "All platforms revenue data" },
+        { "name": "Cross-posting tool" }
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Creators Modular Solutions",
+      "description": "Customizable tools and solutions tailored for creator needs",
+      "services": [
+        { "name": "11Labs" },
+        { "name": "Sync.so" },
+        { "name": "Paywall Platform" }
+      ],
+      "servicesNote": "Special deals for our creators"
+    },
+    {
+      "order": 3,
+      "name": "Brand deals & Affiliate",
+      "description": "Partnership opportunities and affiliate marketing programs",
+      "services": [
+        { "name": "Influencer Marketing Offers" },
+        { "name": "Affiliate Offers" },
+        { "name": "Individual Brand Deals Offers" }
+      ]
+    },
+    {
+      "order": 4,
+      "name": "Fintech & MCN Services",
+      "description": "Financial tools and Multi-Channel Network services for creators",
+      "services": [
+        { "name": "Early Brand Deals Payouts" },
+        { "name": "YT Income Management" },
+        { "name": "FB Income Management" },
+        { "name": "Advances and Daily payments for MCN clients" }
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Other Services",
+      "description": "Additional value-added services for creators",
+      "services": [
+        { "name": "Talent Management" },
+        { "name": "Paywall & Affiliate Strategy" },
+        { "name": "TikTok Shop Matchmaking" },
+        { "name": "Music Distribution" }
+      ]
+    }
+  ],
+  "funnelFlow": {
+    "direction": "top-to-bottom",
+    "progression": [
+      "Cross-platform analytics & posting",
+      "Creators Modular Solutions",
+      "Brand deals & Affiliate",
+      "Fintech & MCN Services",
+      "Other Services"
+    ]
+  }
+}
