@@ -17,9 +17,10 @@
       "name": "Creators Modular Solutions",
       "description": "Customizable tools and solutions tailored for creator needs",
       "services": [
+        { "name": "Vertical Crop", "highlight": true },
+        { "name": "Paywall Platform", "highlight": true },
         { "name": "11Labs" },
-        { "name": "Sync.so" },
-        { "name": "Paywall Platform" }
+        { "name": "Sync.so" }
       ],
       "servicesNote": "Special deals for our creators"
     },
@@ -42,6 +43,11 @@
         { "name": "YT Income Management" },
         { "name": "FB Income Management" },
         { "name": "Advances and Daily payments for MCN clients" }
+      ],
+      "partners": [
+        { "name": "ShortHand Pay" },
+        { "name": "TheSoul Creators" },
+        { "name": "MediaCube" }
       ]
     },
     {
@@ -52,7 +58,9 @@
         { "name": "Talent Management" },
         { "name": "Paywall & Affiliate Strategy" },
         { "name": "TikTok Shop Matchmaking" },
-        { "name": "Music Distribution" }
+        { "name": "Music Distribution" },
+        { "name": "Distribution" },
+        { "name": "Licensing" }
       ]
     }
   ],
