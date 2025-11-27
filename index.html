@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator's Dashboard Value Chain</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(135deg, #e8f4fc 0%, #d1e8f5 50%, #c5dff0 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #1a3a5c;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 50px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .funnel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .stage-wrapper {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .funnel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 70px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .funnel-stage:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .stage-1 {
+      width: 100%;
+      background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+      clip-path: polygon(0% 0%, 100% 0%, 96% 100%, 4% 100%);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .stage-2 {
+      width: 92%;
+      background: linear-gradient(135deg, #1a5276 0%, #2874a6 100%);
+      clip-path: polygon(2% 0%, 98% 0%, 94% 100%, 6% 100%);
+    }
+
+    .stage-3 {
+      width: 84%;
+      background: linear-gradient(135deg, #1f618d 0%, #2e86ab 100%);
+      clip-path: polygon(3% 0%, 97% 0%, 92% 100%, 8% 100%);
+    }
+
+    .stage-4 {
+      width: 76%;
+      background: linear-gradient(135deg, #154360 0%, #1a5276 100%);
+      clip-path: polygon(4% 0%, 96% 0%, 90% 100%, 10% 100%);
+    }
+
+    .stage-5 {
+      width: 68%;
+      background: linear-gradient(135deg, #0a2e42 0%, #0e4d64 100%);
+      clip-path: polygon(5% 0%, 95% 0%, 88% 100%, 12% 100%);
+    }
+
+    .stage-number {
+      position: absolute;
+      left: -50px;
+      width: 36px;
+      height: 36px;
+      background: #1a3a5c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .services-expansion {
+      width: 88%;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin: -4px 0 4px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 2px solid #2874a6;
+      border-top: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .services-expansion.stage-1-exp { border-color: #3498db; width: 96%; }
+    .services-expansion.stage-2-exp { border-color: #2874a6; width: 88%; }
+    .services-expansion.stage-3-exp { border-color: #2e86ab; width: 80%; }
+    .services-expansion.stage-4-exp { border-color: #1a5276; width: 72%; }
+    .services-expansion.stage-5-exp { border-color: #0e4d64; width: 64%; }
+
+    .services-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .service-block {
+      background: linear-gradient(135deg, #1a5276 0%, #2874a6 100%);
+      color: white;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: 0 3px 12px rgba(26, 82, 118, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .service-block:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(26, 82, 118, 0.4);
+    }
+
+    .services-note {
+      color: #e67e22;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .arrow-container {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-left: 25px solid transparent;
+      border-right: 25px solid transparent;
+      border-top: 20px solid #1a3a5c;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
+
+    .arrow:nth-child(2) {
+      animation-delay: 0.2s;
+      opacity: 0.7;
+    }
+
+    .arrow:nth-child(3) {
+      animation-delay: 0.4s;
+      opacity: 0.4;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    .value-label {
+      margin-top: 20px;
+      padding: 15px 40px;
+      background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 5px 20px rgba(39, 174, 96, 0.4);
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .funnel-stage { font-size: 0.85rem; height: 55px; }
+      .stage-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Creator's Dashboard Value Chain</h1>
+  
+  <div class="funnel-container">
+    <div class="stage-wrapper">
+      <div class="funnel-stage stage-1">
+        <span class="stage-number">1</span>
+        Cross-platform analytics & posting
+      </div>
+    </div>
+    
+    <div class="services-expansion stage-1-exp">
+      <div class="services-row">
+        <div class="service-block">All platforms viewership data</div>
+        <div class="service-block">All platforms revenue data</div>
+        <div class="service-block">Cross-posting tool</div>
+      </div>
+    </div>
+    
+    <div class="stage-wrapper">
+      <div class="funnel-stage stage-2">
+        <span class="stage-number">2</span>
+        Creators Modular Solutions
+      </div>
+    </div>
+    
+    <div class="services-expansion stage-2-exp">
+      <div class="services-row">
+        <div class="service-block">11Labs</div>
+        <div class="service-block">Sync.so</div>
+        <div class="service-block">Paywall Platform</div>
+      </div>
+      <div class="services-note">⭐ Special deals for our creators</div>
+    </div>
+    
+    <div class="stage-wrapper">
+      <div class="funnel-stage stage-3">
+        <span class="stage-number">3</span>
+        Brand deals & Affiliate
+      </div>
+    </div>
+    
+    <div class="services-expansion stage-3-exp">
+      <div class="services-row">
+        <div class="service-block">Influencer Marketing Offers</div>
+        <div class="service-block">Affiliate Offers</div>
+        <div class="service-block">Individual Brand Deals Offers</div>
+      </div>
+    </div>
+    
+    <div class="stage-wrapper">
+      <div class="funnel-stage stage-4">
+        <span class="stage-number">4</span>
+        Fintech & MCN Services
+      </div>
+    </div>
+    
+    <div class="services-expansion stage-4-exp">
+      <div class="services-row">
+        <div class="service-block">Early Brand Deals Payouts</div>
+        <div class="service-block">YT Income Management</div>
+        <div class="service-block">FB Income Management</div>
+        <div class="service-block">Advances and Daily payments for MCN clients</div>
+      </div>
+    </div>
+    
+    <div class="stage-wrapper">
+      <div class="funnel-stage stage-5">
+        <span class="stage-number">5</span>
+        Other Services
+      </div>
+    </div>
+    
+    <div class="services-expansion stage-5-exp">
+      <div class="services-row">
+        <div class="service-block">Talent Management</div>
+        <div class="service-block">Paywall & Affiliate Strategy</div>
+        <div class="service-block">TikTok Shop Matchmaking</div>
+        <div class="service-block">Music Distribution</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="arrow-container">
+    <div class="arrow"></div>
+    <div class="arrow"></div>
+    <div class="arrow"></div>
+  </div>
+  
+  <div class="value-label">Creator Value</div>
+</body>
+</html>
